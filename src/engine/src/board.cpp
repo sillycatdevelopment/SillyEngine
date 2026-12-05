@@ -117,11 +117,137 @@ namespace sillyengine
 
     sToPrint += "Castling: " + casted;
 
-    // TODO: En passant
-    sToPrint += "En passant: - ";
+    std::string ep = "-";
+    if(m_enPassant != nosquare)
+    {
+      ep = static_cast<char>('a' + fileOf(m_enPassant));
+      ep += static_cast<char>('1' + rankOf(m_enPassant));
+    }
+    sToPrint += "En passant: " + ep + " ";
 
     std::print("{}Clocks: {} {}", sToPrint, m_halfmoveClock, m_fullmoveClock);
     std::print("\n");
+  }
+
+  void Board::loadFEN(std::string FEN)
+  {
+    clear();
+
+    std::istringstream in{std::string{FEN}};
+    std::string pieces, side, castling, enPassant;
+    int halfmove = 0, fullmove = 1;
+
+    in >> pieces >> side >> castling >> enPassant >> halfmove >> fullmove;
+
+    std::println("Pieces: {} Side: {} Castling: {} En Passant: {} Halfmove: {} Fullmove: {} ", pieces, side, castling, enPassant, halfmove, fullmove);
+
+    int file = 0, rank = 7;
+
+    for(char c : pieces)
+    {
+      if(c == '/')
+      {
+        rank--;
+        file = 0;
+      }
+      else if(c >= '1' && c <= '8')
+        file += (c - '0');
+      else
+      {
+        constexpr std::string_view pieceChars = ".PNBRQK??pnbrqk";
+        auto index = pieceChars.find(c);           // 'N' → 2, 'n' → 10
+        Piece piece = static_cast<Piece>(index);
+
+        putPiece(piece, makeSquare(file, rank));
+        file++;
+      }
+    }
+
+    if(side == "w")
+      m_sideToMove = White;
+    else if(side == "b")
+      m_sideToMove = Black;
+
+    for(char c : castling)
+    {
+      switch(c)
+      {
+        case 'K' : m_castlingRights |= wKingsideCastle; break;
+        case 'Q' : m_castlingRights |= wQueensideCastle; break;
+        case 'k' : m_castlingRights |= bKingsideCastle; break;
+        case 'q' : m_castlingRights |= bQueensideCastle; break;
+        default : break;
+      }
+    }
+
+    if(enPassant == "-")
+      m_enPassant = nosquare;
+    else
+    {
+      int f = enPassant[0] - 'a';
+      int r = enPassant[1] - '1';
+      m_enPassant = makeSquare(f, r);
+    }
+
+    m_halfmoveClock = halfmove;
+    m_fullmoveClock = fullmove;
+  }
+
+  std::string Board::toFEN() const
+  {
+    constexpr std::string_view pieceChars = ".PNBRQK??pnbrqk";
+    std::string fen;
+
+    // 1. Pieces: rank 8 down to rank 1, a to h
+    for(int r = 7; r >= 0; r--)
+    {
+      int empty = 0;
+      for(int f = 0; f <= 7; f++)
+      {
+        Piece piece = m_mailbox[makeSquare(f, r)];
+        if(piece == none)
+        {
+          empty++;
+          continue;
+        }
+        if(empty > 0)
+        {
+          fen += static_cast<char>('0' + empty);
+          empty = 0;
+        }
+        fen += pieceChars[piece];
+      }
+      if(empty > 0)
+        fen += static_cast<char>('0' + empty);
+      if(r > 0)
+        fen += '/';
+    }
+
+    // 2. Side to move
+    fen += (m_sideToMove == White) ? " w " : " b ";
+
+    // 3. Castling rights
+    std::string castling;
+    if(m_castlingRights & wKingsideCastle)  castling += 'K';
+    if(m_castlingRights & wQueensideCastle) castling += 'Q';
+    if(m_castlingRights & bKingsideCastle)  castling += 'k';
+    if(m_castlingRights & bQueensideCastle) castling += 'q';
+    fen += castling.empty() ? "-" : castling;
+
+    // 4. En passant square
+    fen += ' ';
+    if(m_enPassant == nosquare)
+      fen += '-';
+    else
+    {
+      fen += static_cast<char>('a' + fileOf(m_enPassant));
+      fen += static_cast<char>('1' + rankOf(m_enPassant));
+    }
+
+    // 5 and 6. Clocks
+    fen += std::format(" {} {}", m_halfmoveClock, m_fullmoveClock);
+
+    return fen;
   }
 
   void Board::setBit(std::uint64_t& bitboard, Square square)

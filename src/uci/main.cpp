@@ -13,15 +13,10 @@ int main()
   using namespace sillyengine;
 
   Board board;
-  board.clear();
-  board.putPiece(bRook, a8);
-  board.putPiece(bRook, h8);
 
-  board.printBitboard(board.pieces(bRook));   // 1s on a8 and h8
-
-  board.removePiece(a8);
-  board.printBoard();                         // a8 is now "."
-  board.printBitboard(board.pieces(bRook));   // only h8
+  std::string fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
+  board.loadFEN(fen);
+  std::println("{}", board.toFEN() == fen ? "toFEN OK" : "toFEN FAIL");
 
   return 0;
 }

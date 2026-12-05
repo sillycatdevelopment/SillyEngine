@@ -23,6 +23,8 @@ export namespace sillyengine
     void clear();
     void putPiece(Piece piece, Square square);
     void removePiece(Square square);
+    void loadFEN(std::string FEN);
+    std::string toFEN() const;
 
     // Print Functions
     void printBoard();
