@@ -28,13 +28,13 @@ export namespace sillyengine
 
     // Print Functions
     void printBoard();
-    void printBitboard(std::uint64_t bitboard);
+    void printBitboard(Bitboard bitboard);
     void printMailbox();
 
-    std::uint64_t pieces(Piece piece) const { return m_bitboards[piece]; }
+    Bitboard pieces(Piece piece) const { return m_bitboards[piece]; }
 
   private:
-    std::array<std::uint64_t, 16> m_bitboards{};
+    Bitboards<16> m_bitboards{};
     std::array<Piece, 64> m_mailbox{};
 
     // State data
@@ -45,9 +45,9 @@ export namespace sillyengine
     int m_fullmoveClock = 1;
 
     // Bitboard functions
-    void setBit(std::uint64_t& bitboard, Square square);
-    void clearBit(std::uint64_t& bitboard, Square square);
-    bool testBit(std::uint64_t bitboard, Square square);
+    void setBit(Bitboard& bitboard, Square square);
+    void clearBit(Bitboard& bitboard, Square square);
+    bool testBit(Bitboard bitboard, Square square);
 
     // Mailbox functions
     void updateMailbox();

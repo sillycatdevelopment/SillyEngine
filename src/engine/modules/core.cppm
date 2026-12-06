@@ -9,3 +9,5 @@ export module sillyengine.core;
 
 export import :board;
 export import :types;
+export import :moves;
+export import :attacks;

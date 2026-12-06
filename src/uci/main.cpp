@@ -18,5 +18,8 @@ int main()
   board.loadFEN(fen);
   std::println("{}", board.toFEN() == fen ? "toFEN OK" : "toFEN FAIL");
 
+  board.printBitboard(knightAttacks[d4]);
+  board.printBitboard(knightAttacks[a1]);
+
   return 0;
 }

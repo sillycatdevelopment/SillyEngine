@@ -11,6 +11,14 @@ import std;
 
 export namespace sillyengine
 {
+  // Aliases
+  using Bitboard = std::uint64_t;
+
+  template<std::size_t N>
+  using Bitboards = std::array<Bitboard, N>;
+
+  // Pieces data
+
   enum Color : std::uint8_t
   {
     Black = 1,
@@ -45,6 +53,8 @@ export namespace sillyengine
     bKing = 0b1110
   };
 
+  // Square definition and castling rights enumeration
+
   enum Square : std::uint8_t
   {
     a1, b1, c1, d1, e1, f1, g1, h1,
@@ -65,6 +75,8 @@ export namespace sillyengine
     bKingsideCastle = 0b0100,
     bQueensideCastle = 0b1000
   };
+
+  // Pieces and square functions
 
   constexpr Piece makePiece(PieceType pieceType, Color color)
   {

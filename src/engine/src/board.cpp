@@ -250,22 +250,22 @@ namespace sillyengine
     return fen;
   }
 
-  void Board::setBit(std::uint64_t& bitboard, Square square)
+  void Board::setBit(Bitboard& bitboard, Square square)
   {
     bitboard |= (1ULL << square);
   }
 
-  void Board::clearBit(std::uint64_t& bitboard, Square square)
+  void Board::clearBit(Bitboard& bitboard, Square square)
   {
     bitboard &= ~(1ULL << square);
   }
 
-  bool Board::testBit(std::uint64_t bitboard, Square square)
+  bool Board::testBit(Bitboard bitboard, Square square)
   {
     return (bitboard >> square) & 1;
   }
 
-  void Board::printBitboard(std::uint64_t bitboard)
+  void Board::printBitboard(Bitboard bitboard)
   {
     for(int r = 7; r >= 0; r--)
     {
