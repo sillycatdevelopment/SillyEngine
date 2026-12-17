@@ -17,14 +17,13 @@ int main()
 
   Board board;
 
-  std::string fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
-  board.loadFEN(fen);
-  std::println("{}", board.toFEN() == fen ? "toFEN OK" : "toFEN FAIL");
+  board.loadFEN("rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0");
 
-  board.printBitboard(knightAttacks[d4]);
-  board.printBitboard(knightAttacks[a1]);
-
-  board.printBitboard(rookAttacks(d4, squareBB(d6)));
+  std::vector<Move> moves;
+  generatePawnMoves(board, moves);
+  for(const Move& m : moves)
+    std::println("{}", moveToString(m));
+  std::println("{} moves", moves.size());
 
   return 0;
 }

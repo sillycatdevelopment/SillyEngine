@@ -163,4 +163,13 @@ export namespace sillyengine
   {
     return static_cast<int>(square / 8);
   }
+
+  // The name of a square, like "e4": file 4 -> 'a' + 4 = 'e', rank 3 -> '1' + 3 = '4'.
+  std::string squareName(Square square)
+  {
+    std::string name;
+    name += static_cast<char>('a' + fileOf(square));
+    name += static_cast<char>('1' + rankOf(square));
+    return name;
+  }
 }

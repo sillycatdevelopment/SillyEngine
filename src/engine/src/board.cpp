@@ -302,6 +302,19 @@ namespace sillyengine
     return fen;
   }
 
+  // All pieces of one color in one bitboard: the six bitboards of that color
+  // ORed together (OR keeps every 1 from any of them).
+  // Move generation uses it to stop pieces landing on their own side.
+  Bitboard Board::colorPieces(Color color) const
+  {
+    if(color == White)
+      return pieces(wPawn) | pieces(wKnight) | pieces(wBishop)
+      | pieces(wRook) | pieces(wQueen) | pieces(wKing);
+    else
+      return pieces(bPawn) | pieces(bKnight) | pieces(bBishop)
+      | pieces(bRook) | pieces(bQueen) | pieces(bKing);
+  }
+
   // ---------------------------------------------------------------------------
   // Bitboard helpers
   // All three start from a "marker": 1ULL << square is a number with only that

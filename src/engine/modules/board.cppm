@@ -35,6 +35,15 @@ export namespace sillyengine
     void printBitboard(Bitboard bitboard);      // any bitboard as 1s and dots
     void printMailbox();                        // the mailbox, without labels
 
+    // Getters: let code outside the class (like move generation) read the board.
+    // `const` = they only read, never change anything.
+    Bitboard colorPieces(Color color) const;   // all pieces of one color
+    Bitboard occupied() const { return colorPieces(White) | colorPieces(Black); }   // every piece, both colors
+    Color sideToMove() const { return m_sideToMove; }
+    Piece pieceOn(Square square) const { return m_mailbox[square]; }   // none if empty
+    Square enPassant() const { return m_enPassant; }
+    std::uint8_t castlingRights() const { return m_castlingRights; }
+
     // All squares holding this piece, e.g. pieces(wKnight).
     Bitboard pieces(Piece piece) const { return m_bitboards[piece]; }
 
